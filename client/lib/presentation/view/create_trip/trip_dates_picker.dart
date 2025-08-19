@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class TripDatesPicker extends StatelessWidget {
   final DateTime startDate;
@@ -16,7 +17,7 @@ class TripDatesPicker extends StatelessWidget {
 
   bool get hasEndDate => endDate != null;
   String _formatDate(DateTime? d) =>
-      d != null ? "${d.year}-${d.month}-${d.day}" : "Optional";
+      d != null ? DateFormat.yMMMd().format(d) : "Optional";
 
   Future<void> _pickStartDate(BuildContext context) async {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -43,10 +44,12 @@ class TripDatesPicker extends StatelessWidget {
   }
 
   Widget _buildTitle(BuildContext context) {
-    final days = hasEndDate ? endDate!.difference(startDate).inDays : null;
-    final daysText = days == null
+    final nights = hasEndDate ? endDate!.difference(startDate).inDays : null;
+    final nightsText = nights == null
         ? "Trip Dates"
-        : (days == 0 ? "Day Trip" : (days == 1 ? "1 day" : "$days days"));
+        : (nights == 0
+              ? "Day Trip"
+              : (nights == 1 ? "1 night" : "$nights nights"));
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -59,7 +62,7 @@ class TripDatesPicker extends StatelessWidget {
             const Icon(Icons.calendar_today),
             const SizedBox(width: 10),
             Text(
-              daysText,
+              nightsText,
               style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
             ),
             if (hasEndDate) ...[

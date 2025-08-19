@@ -276,7 +276,7 @@ class TripCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          trip.startDate.month.toString(),
+                          DateFormat.MMM().format(trip.startDate),
                           style: const TextStyle(
                             color: Colors.white70,
                             fontSize: 12,
