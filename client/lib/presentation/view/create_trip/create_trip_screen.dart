@@ -196,7 +196,6 @@ class _CreateTripScreenState extends ConsumerState<CreateTripScreen> {
                       children: [
                         TextField(
                           controller: _summaryController,
-                          onChanged: (value) => setState(() {}),
                           maxLines: 3,
                           decoration: const InputDecoration(
                             hintText: "What will this trip be about?",
