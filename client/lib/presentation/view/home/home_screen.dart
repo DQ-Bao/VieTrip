@@ -1,11 +1,11 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:vietrip/domain/model/trip.dart';
 import 'package:vietrip/presentation/notifier/trip_notifiers.dart';
 import 'package:vietrip/presentation/view/create_trip/create_trip_screen.dart';
-import 'package:vietrip/presentation/view/create_trip/fake_trip_detail_screen.dart';
+import 'package:vietrip/presentation/view/plan_trip/plan_trip_screen.dart';
+import 'package:vietrip/shared/ext.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -176,28 +176,18 @@ class TripCard extends StatelessWidget {
 
   const TripCard({super.key, required this.trip});
 
-  ImageProvider _resolveImage(String? pathOrUrl) {
-    if (pathOrUrl == null) {
-      return const AssetImage("assets/default_trip.jpg");
-    } else if (pathOrUrl.startsWith("http")) {
-      return NetworkImage(pathOrUrl);
-    } else {
-      return FileImage(File(pathOrUrl));
-    }
-  }
-
   @override
   Widget build(BuildContext context) => Material(
     elevation: 2,
     borderRadius: BorderRadius.circular(14),
     clipBehavior: Clip.antiAlias,
     child: Ink.image(
-      image: _resolveImage(trip.thumbnailUrl),
+      image: trip.thumbnailImage,
       fit: BoxFit.cover,
       child: InkWell(
         onTap: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => FakeTripDetailScreen(trip: trip)),
+          MaterialPageRoute(builder: (_) => PlanTripScreen(trip: trip)),
         ),
         child: SizedBox(
           height: 180,
